@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>跳一跳</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    
+    <div id="score-display">
+      <span id="score">0</span>
+    </div>
+    
+    <div id="combo-display">
+      <span id="combo">连击: 0</span>
+    </div>
+    
+    <div id="player-info">
+      <span id="player-name-display">玩家1</span>
+      <span id="total-score-display">💰 0</span>
+    </div>
+    
+    <div id="turn-display" class="hidden">
+      <span id="current-turn">玩家1 回合</span>
+    </div>
+    
+    <div id="two-player-scores" class="hidden">
+      <div class="player-score">
+        <span class="p-name">玩家1</span>
+        <span class="p-score" id="p1-score">0</span>
+      </div>
+      <div class="vs-text">VS</div>
+      <div class="player-score">
+        <span class="p-name">玩家2</span>
+        <span class="p-score" id="p2-score">0</span>
+      </div>
+    </div>
+    
+    <div id="power-bar-container">
+      <div id="power-bar"></div>
+    </div>
+    
+    <div id="mode-label" class="hidden">
+      <span id="mode-text">经典模式</span>
+    </div>
+    
+    <div id="main-menu" class="screen active">
+      <h1>跳一跳</h1>
+      <div class="menu-input-group">
+        <input type="text" id="player-name-main" placeholder="输入你的名字" maxlength="10" value="玩家1">
+      </div>
+      <div class="menu-buttons">
+        <button class="menu-btn primary" id="btn-classic">🎮 经典模式</button>
+        <button class="menu-btn secondary" id="btn-daily">📅 每日挑战</button>
+        <button class="menu-btn secondary" id="btn-twoplayer">👥 双人对战</button>
+        <button class="menu-btn icon" id="btn-shop">🛒 商店</button>
+        <button class="menu-btn icon" id="btn-leaderboard">🏆 排行榜</button>
+      </div>
+      <p class="menu-tip">按住蓄力 · 松开跳跃 · 中心完美</p>
+    </div>
+    
+    <div id="two-player-setup" class="screen">
+      <h1>双人对战</h1>
+      <p class="setup-desc">两人轮流跳跃，比比谁跳得更远不失误！</p>
+      <div class="name-inputs">
+        <div class="input-group">
+          <label>玩家1</label>
+          <input type="text" id="player1-name" placeholder="输入名字" maxlength="10" value="玩家1">
+        </div>
+        <div class="vs-icon">⚔️</div>
+        <div class="input-group">
+          <label>玩家2</label>
+          <input type="text" id="player2-name" placeholder="输入名字" maxlength="10" value="玩家2">
+        </div>
+      </div>
+      <div class="menu-buttons">
+        <button class="menu-btn primary" id="btn-start-2p">开始对战</button>
+        <button class="menu-btn secondary" id="btn-back-2p">返回</button>
+      </div>
+    </div>
+    
+    <div id="game-over-screen" class="screen">
+      <h1 id="game-over-title">游戏结束</h1>
+      <div class="result-stats">
+        <div class="stat-item">
+          <span class="stat-label">本次得分</span>
+          <span class="stat-value" id="final-score">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">最高连击</span>
+          <span class="stat-value gold" id="final-combo">0</span>
+        </div>
+        <div class="stat-item" id="new-record-item" style="display: none;">
+          <span class="stat-label"></span>
+          <span class="stat-value record" id="new-record-text">🎉 新纪录!</span>
+        </div>
+      </div>
+      <div id="two-player-result" class="hidden">
+        <div class="final-result">
+          <div class="final-player">
+            <span class="final-name" id="final-p1-name">玩家1</span>
+            <span class="final-score" id="final-p1-score">0</span>
+          </div>
+          <div class="winner-badge" id="winner-badge">
+            <span id="winner-text">玩家1 获胜!</span>
+          </div>
+          <div class="final-player">
+            <span class="final-name" id="final-p2-name">玩家2</span>
+            <span class="final-score" id="final-p2-score">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-buttons">
+        <button class="menu-btn primary" id="btn-restart">再玩一次</button>
+        <button class="menu-btn secondary" id="btn-gameover-shop">🛒 商店</button>
+        <button class="menu-btn secondary" id="btn-gameover-leaderboard">🏆 排行榜</button>
+        <button class="menu-btn secondary" id="btn-gameover-menu">返回主菜单</button>
+      </div>
+    </div>
+    
+    <div id="shop-screen" class="screen">
+      <div class="shop-header">
+        <h1>皮肤商店</h1>
+        <div class="shop-coins">
+          <span id="shop-coins-display">💰 0</span>
+        </div>
+      </div>
+      <div class="shop-tabs">
+        <button class="tab-btn active" data-tab="players">🎭 棋子</button>
+        <button class="tab-btn" data-tab="platforms">🎨 平台</button>
+      </div>
+      <div class="shop-content">
+        <div id="tab-players" class="tab-panel active"></div>
+        <div id="tab-platforms" class="tab-panel"></div>
+      </div>
+      <div class="menu-buttons">
+        <button class="menu-btn secondary" id="btn-shop-back">返回</button>
+      </div>
+    </div>
+    
+    <div id="leaderboard-screen" class="screen">
+      <h1>排行榜</h1>
+      <div class="leaderboard-tabs">
+        <button class="lb-tab-btn active" data-type="classic">经典模式</button>
+        <button class="lb-tab-btn" data-type="daily">每日挑战</button>
+      </div>
+      <div class="date-info" id="daily-date-info" style="display: none;">
+        <span id="daily-date">今日: 2026-05-05</span>
+      </div>
+      <div id="leaderboard-list"></div>
+      <div class="menu-buttons">
+        <button class="menu-btn secondary" id="btn-leaderboard-back">返回</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="game.js"></script>
+</body>
+</html>
